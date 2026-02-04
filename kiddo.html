@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Sibusisiwe ❤️</title>
+
+<style>
+*{ box-sizing:border-box; margin:0; padding:0; font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; }
+
+body{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background: radial-gradient(circle at top, #ffd6df, #b24b66);
+  padding:48px 18px;
+}
+
+/* ===== Hint (always visible) ===== */
+.hint{
+  position:fixed;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ffffffee;
+  color:#8a2d49;
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:0 6px 14px rgba(0,0,0,.12);
+  z-index:99999;
+  pointer-events:none;
+}
+
+/* ===== Envelope stage ===== */
+.stage{
+  width:min(580px,94vw);
+  position:relative;
+}
+
+.envelope{
+  position:relative;
+  height:360px;
+  cursor:pointer;
+  perspective:1200px;
+  transition:transform .12s ease;
+}
+.envelope:active{ transform:scale(.97); }
+
+/* Envelope pieces */
+.env-body{
+  position:absolute;
+  inset:0;
+  background:#ffe8ee;
+  border-radius:26px;
+  box-shadow:0 25px 70px rgba(0,0,0,.25);
+  transition:opacity .6s ease;
+  z-index:2;
+}
+.flap{
+  position:absolute;
+  width:100%;
+  height:60%;
+  top:0;
+  transform-origin:top;
+  background:#ffc2d0;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  border-radius:26px 26px 0 0;
+  transition:transform .9s cubic-bezier(.2,.85,.2,1);
+  z-index:3;
+}
+
+/* The paper container (slides out) */
+.paper{
+  position:absolute;
+  width:100%;
+  transform:translateY(120px);
+  opacity:0;
+  transition:all .9s cubic-bezier(.2,.9,.2,1);
+  z-index:1;
+}
+
+/* OPEN state */
+.envelope.open .flap{ transform:rotateX(-170deg); }
+.envelope.open .env-body{ opacity:0; }
+.envelope.open .paper{
+  transform:translateY(-18px);
+  opacity:1;
+  z-index:5;
+}
+
+/* ===== Realistic stationery page ===== */
+.letter{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+
+  box-shadow:
+    0 22px 55px rgba(0,0,0,.22),
+    0 6px 12px rgba(0,0,0,.08);
+
+  border:1px solid rgba(0,0,0,.07);
+
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,.9), rgba(255,255,255,.65)),
+    linear-gradient(180deg,#fff,#fbfbfb);
+}
+
+/* ruled lines */
+.letter::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(178,75,102,.07) 0px,
+      rgba(178,75,102,.07) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  opacity:.6;
+  pointer-events:none;
+}
+
+/* binding strip */
+.binding{
+  position:absolute;
+  top:0; bottom:0; left:0;
+  width:64px;
+  background:linear-gradient(180deg,#fff0f4,#fff);
+  border-right:1px solid rgba(178,75,102,.18);
+  z-index:2;
+}
+
+/* hole punches */
+.holes{
+  position:absolute;
+  left:24px;
+  top:46px;
+  display:flex;
+  flex-direction:column;
+  gap:42px;
+  z-index:3;
+}
+.hole{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:rgba(0,0,0,.08);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.18);
+}
+
+/* content area */
+.content{
+  position:relative;
+  z-index:4;
+  padding:52px 44px 44px 96px;
+}
+
+/* ===== Floating particles (hearts + LIGHT BLUE triangles) ===== */
+.particles{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:60;
+  overflow:visible;
+}
+
+.particle{
+  position:absolute;
+  left:50%;
+  top:58%;
+  transform:translate(-50%,-50%);
+  opacity:0;
+  animation:bubble 2.1s ease-out forwards;
+  text-shadow:0 10px 20px rgba(0,0,0,.22);
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,.12));
+}
+
+/* hearts */
+.particle.heart{
+  color:#ff1f4a;
+  font-size:44px;
+}
+
+/* triangles (bubbling - light blue) */
+.particle.triangle svg{
+  width:22px;
+  height:18px;
+  display:block;
+  opacity:.95;
+}
+.particle.triangle{
+  font-size:0;
+}
+
+/* bubble animation */
+@keyframes bubble{
+  0%   { transform:translate(-50%,-50%) translateX(0) translateY(0) scale(.55); opacity:0; }
+  18%  { opacity:1; }
+  100% { transform:translate(-50%,-50%) translateX(var(--dx)) translateY(-240px) scale(1.25); opacity:0; }
+}
+
+/* ===== Letter typography ===== */
+.intro{ text-align:center; margin-bottom:22px; }
+.intro h1{ font-size:22px; font-weight:900; }
+.intro p{ font-size:14px; opacity:.72; }
+
+.note{
+  font-size:15.5px;
+  line-height:1.95;
+  text-align:center;
+}
+.note p{ margin-bottom:18px; }
+
+/* signature + triangles moved LEFT and dark red */
+.signature{
+  margin-top:26px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+  font-style:italic;
+  font-weight:900;
+}
+
+.sig-triangles{
+  display:flex;
+  gap:6px;
+}
+
+.sig-triangles svg{
+  width:18px;
+  height:14px;
+  opacity:.95;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hint" id="hint">Click to open 💌</div>
+
+<div class="stage">
+  <div class="envelope" id="env">
+    <div class="env-body"></div>
+    <div class="flap"></div>
+
+    <!-- Hearts + triangles layer -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Sliding paper -->
+    <div class="paper">
+      <div class="letter">
+        <div class="binding"></div>
+        <div class="holes" aria-hidden="true">
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+        </div>
+
+        <div class="content">
+          <div class="intro">
+            <h1>Hey Sibusisiwe Patience Ndamase 💞</h1>
+            <p>I made this little note just for you.</p>
+          </div>
+
+          <div class="note">
+            <p>
+              Let the story of us be the one you tell yourself when you need to believe in something lasting. How it began the way all real things do — just two people who realized their hearts wanted the same thing as the Spirit led.
+            </p>
+
+            <p>
+              Being next to you is my favorite place to be. I don't need fireworks or faraway cities, just your shoulder brushing on mine on an ordinary day.
+            </p>
+
+            <p>
+              The simple truth is — I really miss you. My heart races like the wind at the thought of your skin touching mine. I love you.
+            </p>
+          </div>
+
+          <div class="signature">
+            <!-- three dark red triangles moved LEFT before sign-off -->
+            <div class="sig-triangles" aria-hidden="true">
+              <svg viewBox="0 0 20 16"><path d="M10 2 L18 14 L2 14 Z" fill="#7a0f26"/></svg>
+              <svg viewBox="0 0 20 16"><path d="M10 2 L18 14 L2 14 Z" fill="#7a0f26"/></svg>
+              <svg viewBox="0 0 20 16"><path d="M10 2 L18 14 L2 14 Z" fill="#7a0f26"/></svg>
+            </div>
+
+            <div>— MntaneNkosi 💞</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const env = document.getElementById("env");
+const hint = document.getElementById("hint");
+const particles = document.getElementById("particles");
+
+// Light blue bubbling triangle
+function triangleSVG(){
+  return `
+    <svg viewBox="0 0 20 16" aria-hidden="true">
+      <path d="M10 2 L18 14 L2 14 Z" fill="#7cc7ff"></path>
+    </svg>
+  `;
+}
+
+function burstParticles(){
+  const durationMs = 2000;
+  const intervalMs = 150;
+  const total = Math.floor(durationMs / intervalMs);
+  let i = 0;
+
+  const timer = setInterval(() => {
+    i++;
+
+    const makeHeart = Math.random() < 0.6;
+
+    const el = document.createElement("div");
+    el.className = "particle " + (makeHeart ? "heart" : "triangle");
+    if (makeHeart) {
+      el.textContent = "❤";
+    } else {
+      el.innerHTML = triangleSVG();
+    }
+
+    const dx = (Math.random() * 240 - 120).toFixed(0) + "px";
+    const xJitter = (Math.random() * 100 - 50).toFixed(0) + "px";
+    el.style.setProperty("--dx", dx);
+    el.style.left = `calc(50% + ${xJitter})`;
+
+    if (makeHeart) {
+      el.style.fontSize = (38 + Math.random() * 26).toFixed(0) + "px";
+    } else {
+      const scale = (0.85 + Math.random() * 0.9).toFixed(2);
+      el.style.transform = `translate(-50%,-50%) scale(${scale})`;
+    }
+
+    particles.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+
+    if (i >= total) clearInterval(timer);
+  }, intervalMs);
+}
+
+env.addEventListener("click", function(){
+  const opening = !this.classList.contains("open");
+  this.classList.toggle("open");
+
+  hint.textContent = this.classList.contains("open")
+    ? "Click to close 💌"
+    : "Click to open 💌";
+
+  if(opening) burstParticles();
+});
+</script>
+
+</body>
+</html>
